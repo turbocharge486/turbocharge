@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Turbocharge — Limited Slots. Real Savings. Gurgaon.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Inter:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #060D1F;
+      --navy-mid:    #0B1530;
+      --navy-card:   #0F1A38;
+      --navy-light:  #162040;
+      --orange:      #FF4D00;
+      --orange-hot:  #FF6A2A;
+      --orange-dim:  rgba(255,77,0,0.12);
+      --orange-border: rgba(255,77,0,0.3);
+      --white:       #FFFFFF;
+      --off-white:   #E8EDF5;
+      --slate:       #7A8BA8;
+      --border:      rgba(255,255,255,0.08);
+      --green:       #00C97A;
+      --yellow:      #FFD426;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(6,13,31,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .logo span { color: var(--orange); }
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+    .nav-link {
+      font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--slate); text-decoration: none; font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--orange); color: var(--white);
+      font-family: 'Inter', sans-serif; font-weight: 500;
+      font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; padding: 0.55rem 1.4rem;
+      transition: background 0.2s, transform 0.1s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .nav-cta:hover { background: var(--orange-hot); transform: translateY(-1px); }
+
+    /* ── ALERT BANNER ── */
+    .alert-banner {
+      background: var(--navy-mid); border-bottom: 1px solid var(--orange-border);
+      padding: 0.55rem 2.5rem;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      font-family: 'DM Mono', monospace; font-size: 0.72rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange);
+      font-weight: 500;
+    }
+    .alert-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--white); animation: pulse 1.4s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--navy-mid); border-bottom: 1px solid var(--border);
+      overflow: hidden; padding: 0.5rem 0; white-space: nowrap;
+    }
+    .ticker { display: inline-block; animation: ticker 30s linear infinite; }
+    .ticker span {
+      font-family: 'DM Mono', monospace; font-size: 0.66rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--slate); padding: 0 2rem;
+    }
+    .ticker span.hot { color: var(--orange); }
+    .ticker span::before { content: '//  '; }
+    @keyframes ticker {
+      from { transform: translateX(0); } to { transform: translateX(-50%); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      padding: 8rem 2.5rem 5rem; gap: 3.5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; pointer-events: none; border-radius: 50%;
+    }
+    .glow-orange {
+      width: 600px; height: 400px; top: 10%; right: -10%;
+      background: radial-gradient(ellipse, rgba(255,77,0,0.15) 0%, transparent 70%);
+    }
+    .glow-blue {
+      width: 500px; height: 400px; bottom: 0%; left: -5%;
+      background: radial-gradient(ellipse, rgba(0,80,200,0.12) 0%, transparent 70%);
+    }
+    .hero-left { position: relative; z-index: 1; }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,201,122,0.1); border: 1px solid rgba(0,201,122,0.3);
+      padding: 0.35rem 0.9rem; margin-bottom: 1.5rem;
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--green);
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green); animation: pulse 1.4s ease infinite;
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.8rem, 7vw, 7.5rem);
+      line-height: 0.92; letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    h1 .orange { color: var(--orange); }
+    h1 .outline {
+      -webkit-text-stroke: 2px var(--white);
+      color: transparent;
+    }
+    h1 .dim { color: var(--slate); }
+
+    .hero-sub {
+      font-size: 0.98rem; line-height: 1.75; color: var(--slate);
+      max-width: 460px; margin-bottom: 2rem;
+    }
+    .hero-sub strong { color: var(--white); font-weight: 500; }
+
+    /* slot counter */
+    .slot-counter {
+      display: inline-flex; align-items: center; gap: 1.2rem;
+      background: var(--navy-card); border: 1px solid var(--orange-border);
+      padding: 1rem 1.4rem; margin-bottom: 2.2rem;
+    }
+    .slot-counter .slots-left {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 2.2rem;
+      color: var(--orange); line-height: 1;
+    }
+    .slot-counter .slots-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--slate); line-height: 1.5;
+    }
+    .slot-counter .slots-text strong { color: var(--white); display: block; }
+    .slot-divider { width: 1px; height: 36px; background: var(--border); }
+    .slot-counter .timer {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.8rem;
+      color: var(--yellow); line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .slot-counter .timer-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--slate);
+    }
+
+    .stat-row {
+      display: flex; gap: 2rem; padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 2rem;
+      color: var(--white); line-height: 1;
+    }
+    .stat-num span { color: var(--orange); }
+    .stat-label {
+      font-size: 0.7rem; color: var(--slate);
+      letter-spacing: 0.04em; margin-top: 0.2rem;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      position: relative; z-index: 1;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      animation: fadeUp 0.8s ease 0.15s both;
+      overflow: hidden;
+    }
+    .form-card-header {
+      background: var(--orange);
+      padding: 1rem 1.8rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .form-card-header h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.3rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--white);
+    }
+    .form-card-header .slots-badge {
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(0,0,0,0.25); color: var(--white);
+      padding: 0.3rem 0.7rem;
+    }
+    .form-body { padding: 1.8rem; }
+    .form-body > p {
+      font-size: 0.82rem; color: var(--slate); margin-bottom: 1.5rem; line-height: 1.5;
+    }
+
+    .form-group { margin-bottom: 0.9rem; }
+    label {
+      display: block; font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--slate); margin-bottom: 0.35rem;
+    }
+    input, select {
+      width: 100%; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 300;
+      padding: 0.7rem 0.9rem; outline: none;
+      transition: border-color 0.2s, background 0.2s; appearance: none;
+    }
+    input::placeholder { color: rgba(255,255,255,0.2); }
+    input:focus, select:focus {
+      border-color: var(--orange); background: var(--orange-dim);
+    }
+    select option { background: #0F1A38; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+
+    .wa-note {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.7rem; color: var(--slate); margin-top: 0.3rem;
+    }
+
+    .progress-bar-wrap {
+      margin: 1.2rem 0 0.4rem;
+      background: rgba(255,255,255,0.06);
+      height: 6px; border-radius: 0;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 60%;
+      background: linear-gradient(90deg, var(--orange), var(--orange-hot));
+      animation: shimmer 2s ease infinite;
+    }
+    @keyframes shimmer {
+      0% { opacity: 0.8; } 50% { opacity: 1; } 100% { opacity: 0.8; }
+    }
+    .progress-label {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.08em; color: var(--slate);
+    }
+    .progress-label span { color: var(--orange); }
+
+    .submit-btn {
+      width: 100%; margin-top: 1.2rem;
+      background: var(--orange); color: var(--white);
+      border: none; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 1rem; cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .submit-btn:hover { background: var(--orange-hot); }
+    .submit-btn:active { transform: scale(0.99); }
+    .submit-btn.loading { opacity: 0.65; pointer-events: none; }
+
+    .trust-row {
+      display: flex; justify-content: center; gap: 1.5rem;
+      margin-top: 1rem; padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .trust-row span {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.07em; color: var(--slate);
+    }
+    .trust-row span::before { content: '✓ '; color: var(--green); }
+
+    .success-msg { display: none; text-align: center; padding: 3rem 1.5rem; }
+    .success-msg .s-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .success-msg h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 2rem; text-transform: uppercase;
+      color: var(--green); margin-bottom: 0.6rem; letter-spacing: 0.05em;
+    }
+    .success-msg p { font-size: 0.88rem; color: var(--slate); line-height: 1.65; }
+
+    /* ── SECTION COMMON ── */
+    .section { padding: 6rem 2.5rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .sec-label {
+      font-family: 'DM Mono', monospace; font-size: 0.66rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 0.7rem;
+    }
+    .sec-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; text-transform: uppercase;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 0.95; letter-spacing: 0.02em;
+      margin-bottom: 3rem;
+    }
+    .sec-title .orange { color: var(--orange); }
+    .sec-title .outline {
+      -webkit-text-stroke: 2px var(--white);
+      color: transparent;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .step {
+      background: var(--navy-card); padding: 2rem 1.5rem;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .step::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--orange); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .step:hover::before { transform: scaleX(1); }
+    .step:hover { background: rgba(255,77,0,0.05); }
+    .step-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .step-num {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.12em; color: var(--orange); opacity: 0.7;
+      margin-bottom: 0.7rem;
+    }
+    .step h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.82rem; color: var(--slate); line-height: 1.65; }
+    .step p strong { color: var(--white); font-weight: 500; }
+
+    .hiw-callout {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 1px;
+    }
+    .hiw-pill {
+      background: var(--navy-mid);
+      padding: 1.4rem 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .hiw-pill-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .hiw-pill strong { font-size: 0.88rem; font-weight: 500; display: block; margin-bottom: 0.3rem; }
+    .hiw-pill p { font-size: 0.78rem; color: var(--slate); line-height: 1.55; }
+
+    /* ── LIVE DEAL ── */
+    .live-deal-section {
+      background: var(--navy-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6rem 2.5rem;
+      position: relative; z-index: 1;
+    }
+    .live-deal-inner { max-width: 1200px; margin: 0 auto; }
+    .deals-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .deal-card {
+      background: var(--navy-card); border: 1px solid var(--border);
+      padding: 1.6rem; position: relative; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .deal-card:hover { border-color: var(--orange-border); transform: translateY(-3px); }
+    .deal-top { height: 3px; background: var(--border); margin: -1.6rem -1.6rem 1.4rem; }
+    .deal-card.live-now .deal-top { background: var(--orange); }
+    .deal-card.closed-deal .deal-top { background: var(--green); }
+    .deal-tag {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .deal-tag.green { color: var(--green); }
+    .deal-tag.orange { color: var(--orange); }
+    .deal-car { font-size: 1rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .deal-saving {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 2.5rem;
+      color: var(--orange); line-height: 1; margin: 0.5rem 0;
+    }
+    .deal-card.closed-deal .deal-saving { color: var(--green); }
+    .deal-meta {
+      font-size: 0.74rem; color: var(--slate);
+      padding-top: 0.8rem; margin-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between;
+    }
+
+    /* slot progress */
+    .slot-progress { margin-top: 1rem; }
+    .slot-progress-label {
+      display: flex; justify-content: space-between;
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--slate); margin-bottom: 0.4rem;
+    }
+    .slot-progress-label span { color: var(--orange); }
+    .slot-bar { background: rgba(255,255,255,0.07); height: 5px; }
+    .slot-bar-fill { height: 100%; background: var(--orange); transition: width 1s ease; }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .testi-card {
+      background: var(--navy-card); border: 1px solid var(--border);
+      padding: 1.8rem; transition: border-color 0.3s;
+    }
+    .testi-card:hover { border-color: var(--orange-border); }
+    .stars { color: var(--orange); font-size: 0.85rem; margin-bottom: 0.8rem; letter-spacing: 0.1em; }
+    .testi-text { font-size: 0.9rem; line-height: 1.75; color: var(--off-white); margin-bottom: 1.4rem; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-av {
+      width: 34px; height: 34px; flex-shrink: 0;
+      background: var(--orange); display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.9rem; color: var(--white);
+      clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+    }
+    .testi-name { font-size: 0.85rem; font-weight: 500; }
+    .testi-loc {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.06em; color: var(--slate);
+    }
+    .saving-chip {
+      display: inline-block;
+      background: var(--orange-dim); border: 1px solid var(--orange-border);
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--orange); padding: 0.25rem 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ── BOTTOM CTA ── */
+    .bottom-cta {
+      text-align: center; padding: 7rem 2.5rem;
+      position: relative; z-index: 1; overflow: hidden;
+    }
+    .bottom-cta::before {
+      content: ''; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(255,77,0,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .bottom-cta h2 {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      text-transform: uppercase; font-size: clamp(3rem, 7vw, 7rem);
+      line-height: 0.92; letter-spacing: 0.02em;
+      margin-bottom: 1.2rem; position: relative;
+    }
+    .bottom-cta p { color: var(--slate); font-size: 1rem; max-width: 420px; margin: 0 auto 2.5rem; line-height: 1.7; position: relative; }
+    .cta-big-btn {
+      display: inline-block; background: var(--orange); color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1.2rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 1.1rem 3rem; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      position: relative;
+    }
+    .cta-big-btn:hover { background: var(--orange-hot); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 1.8rem 2.5rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 1.2rem; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-right {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.07em; color: var(--slate); text-align: right;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .fade-in { opacity:0; transform:translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 7rem; gap: 3rem; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .hiw-callout { grid-template-columns: 1fr; }
+      .deals-grid, .testi-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-link { display: none; }
+      .section, .live-deal-section, .bottom-cta { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; gap: 0.6rem; text-align: center; }
+    }
+    @media (max-width: 520px) {
+      .steps { grid-template-columns: 1fr; }
+      h1 { font-size: 3.2rem; }
+      .stat-row { gap: 1.5rem; flex-wrap: wrap; }
+    }
+
+    /* ── DEAL COLOUR TAG ── */
+    .deal-colour {
+      font-size: 0.78rem; color: var(--slate);
+      margin-bottom: 0.3rem; letter-spacing: 0.02em;
+    }
+
+    /* ── PRICE LOCKED ── */
+    .price-locked {
+      display: flex; align-items: center; gap: 0.8rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px dashed rgba(255,255,255,0.15);
+      padding: 0.9rem 1rem; margin: 0.8rem 0;
+    }
+    .price-lock-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .price-lock-text { flex: 1; }
+    .price-lock-text strong { font-size: 0.82rem; font-weight: 500; display: block; }
+    .price-lock-text span { font-size: 0.72rem; color: var(--slate); }
+    .unlock-btn {
+      background: var(--orange); color: var(--white);
+      border: none; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.88rem; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 0.5rem 1rem;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.2s;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .unlock-btn:hover { background: var(--orange-hot); }
+
+    /* ── PRICE REVEALED ── */
+    .price-revealed {
+      background: var(--navy-light);
+      border: 1px solid var(--orange-border);
+      padding: 1rem; margin: 0.8rem 0;
+    }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.35rem 0;
+    }
+    .price-row + .price-row { border-top: 1px solid var(--border); }
+    .price-label { font-size: 0.75rem; color: var(--slate); }
+    .price-val { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; }
+    .price-val.strike { text-decoration: line-through; color: var(--slate); font-weight: 400; }
+    .price-val.hot { color: var(--orange); font-size: 1.3rem; }
+    .price-val.green { color: var(--green); font-size: 1.2rem; }
+    .saving-row { margin-top: 0.2rem; }
+    .claim-btn {
+      width: 100%; margin-top: 0.9rem;
+      background: var(--orange); color: var(--white);
+      border: none; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.7rem;
+      cursor: pointer; transition: background 0.2s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .claim-btn:hover { background: var(--orange-hot); }
+
+    /* ── PRICE MODAL OVERLAY ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 500;
+      background: rgba(6,13,31,0.92);
+      backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--navy-card);
+      border: 1px solid var(--orange-border);
+      width: 100%; max-width: 420px;
+      margin: 1rem;
+      animation: fadeUp 0.35s ease both;
+      overflow: hidden;
+    }
+    .modal-header {
+      background: var(--orange);
+      padding: 1rem 1.4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-header h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.2rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .modal-close {
+      background: none; border: none; color: var(--white);
+      font-size: 1.3rem; cursor: pointer; line-height: 1; padding: 0;
+    }
+    .modal-body { padding: 1.6rem; }
+    .modal-body p { font-size: 0.83rem; color: var(--slate); margin-bottom: 1.2rem; line-height: 1.5; }
+    .modal-car-tag {
+      display: inline-block;
+      background: var(--orange-dim); border: 1px solid var(--orange-border);
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--orange); padding: 0.3rem 0.7rem; margin-bottom: 1rem;
+    }
+    .modal-form-group { margin-bottom: 0.9rem; }
+    .modal-form-group label {
+      display: block; font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--slate); margin-bottom: 0.35rem;
+    }
+    .modal-form-group input {
+      width: 100%; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 0.92rem;
+      padding: 0.7rem 0.9rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .modal-form-group input:focus { border-color: var(--orange); }
+    .modal-submit {
+      width: 100%; margin-top: 0.4rem;
+      background: var(--orange); color: var(--white);
+      border: none; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.05rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.9rem;
+      cursor: pointer; transition: background 0.2s;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .modal-submit:hover { background: var(--orange-hot); }
+    .modal-note {
+      font-size: 0.7rem; color: var(--slate);
+      text-align: center; margin-top: 0.8rem;
+      font-family: 'DM Mono', monospace; letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Turbo<span>charge</span></div>
+  <div class="nav-right">
+    <a href="#how" class="nav-link">How it Works</a>
+    <a href="#deals" class="nav-link">Live Deals</a>
+    <a href="#join" class="nav-cta">Join Waitlist</a>
+  </div>
+</nav>
+
+<!-- ALERT BANNER -->
+<div class="alert-banner" style="margin-top: 58px;">
+  <div class="alert-dot"></div>
+  First Deal Drop Coming Soon — Join the Waitlist to Get Early Access
+  <div class="alert-dot"></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="hot">Last drop: 14 buyers saved ₹48,000 avg on Creta</span>
+    <span>Authorised dealers only — zero brokerage</span>
+    <span class="hot">First deal dropping soon — join waitlist for early access</span>
+    <span>Refundable token · Guaranteed price · Dealer voucher issued</span>
+    <span class="hot">Last drop: 14 buyers saved ₹48,000 avg on Creta</span>
+    <span>Authorised dealers only — zero brokerage</span>
+    <span class="hot">First deal dropping soon — join waitlist for early access</span>
+    <span>Refundable token · Guaranteed price · Dealer voucher issued</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow glow-orange"></div>
+  <div class="hero-glow glow-blue"></div>
+
+  <div class="hero-left fade-in visible">
+    <div class="live-badge"><div class="live-dot"></div> Gurgaon's First Car Group Buying Platform</div>
+    <h1>
+      <span class="dim">Buy your</span><br>
+      next car<br>
+      <span class="orange">for less.</span>
+    </h1>
+    <p class="hero-sub">
+      Turbocharge drops <strong>model-specific deals</strong> with 8–10 slots only.
+      Dealers bring us their <strong>best offers on real stock</strong>.
+      We bring them buyers. You get a price no walk-in ever gets.
+    </p>
+
+    <div class="slot-counter">
+      <div>
+        <div class="slots-left" style="font-size:1.6rem;">🔜</div>
+        <div class="slots-text"><strong>First Deal</strong>Dropping Soon</div>
+      </div>
+      <div class="slot-divider"></div>
+      <div>
+        <div class="slots-left"><span style="font-size:1.4rem;">340+</span></div>
+        <div class="slots-text"><strong>Buyers</strong>On Waitlist</div>
+      </div>
+      <div class="slot-divider"></div>
+      <div>
+        <div class="slots-left" style="color: var(--green); font-size: 1.4rem;">₹45K</div>
+        <div class="slots-text"><strong>Avg Saving</strong>Per Buyer</div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div>
+        <div class="stat-num">₹<span>45K</span></div>
+        <div class="stat-label">Avg saving per buyer</div>
+      </div>
+      <div>
+        <div class="stat-num"><span>340</span>+</div>
+        <div class="stat-label">Buyers on waitlist</div>
+      </div>
+      <div>
+        <div class="stat-num"><span>100</span>%</div>
+        <div class="stat-label">Authorised dealers</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card" id="join">
+    <div class="form-card-header">
+      <h2>🔔 &nbsp;Join the Waitlist</h2>
+      <div class="slots-badge">Free · No obligations</div>
+    </div>
+    <div class="form-body">
+      <p>Get notified the moment a deal drops for your car. 60 seconds to sign up.</p>
+      <form id="formInner" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="f-name" name="name" placeholder="Rahul Sharma" />
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number</label>
+          <input type="tel" id="f-phone" name="phone" placeholder="+91 98765 43210" />
+          <div class="wa-note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.14 1.535 5.874L.057 23.943l6.244-1.638A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.37l-.36-.213-3.706.972.988-3.606-.234-.371A9.818 9.818 0 1112 21.818z"/></svg>
+            Alerts sent on WhatsApp
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Car You Want</label>
+            <select id="f-car" name="car" onchange="document.getElementById('f-car-other').style.display=this.value==='Other'?'block':'none'">
+              <option value="">Select model</option>
+              <optgroup label="Hatchbacks">
+                <option>Maruti S-Presso</option>
+                <option>Suzuki Alto</option>
+                <option>Suzuki Wagon R</option>
+                <option>Hyundai I10</option>
+                <option>Hyundai I20</option>
+                <option>Renault Kwid</option>
+                <option>Citroen C3</option>
+                <option>Suzuki Baleno</option>
+                <option>Suzuki Celerio</option>
+                <option>Suzuki Ignis</option>
+                <option>Suzuki Swift</option>
+                <option>Tata Altroz</option>
+                <option>Tata Tiago</option>
+                <option>Toyota Glanza</option>
+                <option>Hyundai Exter</option>
+                <option>Honda Jazz</option>
+                <option>Maruti Suzuki Tour S</option>
+                <option>Baojun Yunduo</option>
+              </optgroup>
+              <optgroup label="Sedans">
+                <option>Honda Amaze</option>
+                <option>Hyundai Aura</option>
+                <option>Tata Tigor</option>
+                <option>Suzuki Dzire</option>
+                <option>Honda City</option>
+                <option>Hyundai Accent</option>
+                <option>Hyundai Verna</option>
+                <option>Skoda Rapid</option>
+                <option>Skoda Slavia</option>
+                <option>Volkswagen Virtus</option>
+                <option>Maruti Ciaz</option>
+                <option>Skoda Octavia</option>
+                <option>Volkswagen Golf</option>
+                <option>Toyota Camry</option>
+                <option>Skoda Superb</option>
+              </optgroup>
+              <optgroup label="Compact SUVs">
+                <option>Hyundai Venue</option>
+                <option>Kia Sonet</option>
+                <option>Mahindra XUV300</option>
+                <option>Nissan Magnite</option>
+                <option>Renault Kiger</option>
+                <option>Citroen Basalt</option>
+                <option>Suzuki Fronx</option>
+                <option>Tata Nexon</option>
+                <option>Tata Punch</option>
+                <option>Toyota Urban Cruiser Taisor</option>
+                <option>Skoda Kylaq</option>
+                <option>Honda Elevate</option>
+                <option>Kia Seltos</option>
+                <option>Kia Syros</option>
+                <option>Hyundai Creta</option>
+                <option>Maruti Suzuki Brezza</option>
+                <option>Suzuki Vitara</option>
+                <option>Suzuki Grand Vitara</option>
+                <option>Toyota Urban Cruiser Hyryder</option>
+                <option>Skoda Kushaq</option>
+                <option>Volkswagen Taigun</option>
+                <option>Hyundai Ix25</option>
+                <option>Maruti Suzuki Victoris</option>
+                <option>Renault Duster</option>
+              </optgroup>
+              <optgroup label="Mid-size SUVs">
+                <option>Hyundai Alcazar</option>
+                <option>Hyundai Tucson</option>
+                <option>Mahindra Scorpio</option>
+                <option>Mahindra Thar</option>
+                <option>Mahindra XUV700</option>
+                <option>Mahindra XUV 7XO</option>
+                <option>MG Hector</option>
+                <option>MG Zs</option>
+                <option>Tata Curvv</option>
+                <option>Tata Harrier</option>
+                <option>Tata Safari</option>
+                <option>Tata Sierra</option>
+                <option>Kia Carens</option>
+                <option>Citroen C5 Aircross</option>
+                <option>Jeep Compass</option>
+                <option>Jeep Commander</option>
+                <option>Isuzu MU-X</option>
+                <option>Nissan X-trail</option>
+                <option>Force Motors Gurkha</option>
+                <option>Suzuki Jimny</option>
+                <option>Mahindra Bolero</option>
+                <option>Vinfast VF 6</option>
+                <option>Vinfast VF 7</option>
+              </optgroup>
+              <optgroup label="Full-size & Off-road SUVs">
+                <option>MG Gloster</option>
+                <option>Toyota Fortuner</option>
+                <option>Toyota Hilux</option>
+                <option>Toyota Land Cruiser</option>
+                <option>Jeep Wrangler</option>
+                <option>Jeep Grand Cherokee</option>
+                <option>Mahindra Alturas G4</option>
+                <option>Lexus Lx</option>
+                <option>Lexus Rx</option>
+                <option>Lexus Nx</option>
+              </optgroup>
+              <optgroup label="Luxury SUVs">
+                <option>BMW X1</option>
+                <option>BMW X3</option>
+                <option>BMW X4</option>
+                <option>BMW X5</option>
+                <option>BMW X7</option>
+                <option>BMW Xm</option>
+                <option>BMW Ix</option>
+                <option>BMW Ix1</option>
+                <option>Mercedes Gla</option>
+                <option>Mercedes Glb</option>
+                <option>Mercedes Glc</option>
+                <option>Mercedes Gle</option>
+                <option>Mercedes Gls</option>
+                <option>Mercedes G-class</option>
+                <option>Audi Q3</option>
+                <option>Audi Q5</option>
+                <option>Audi Q7</option>
+                <option>Audi Q8</option>
+                <option>Volvo Xc40</option>
+                <option>Volvo Xc60</option>
+                <option>Volvo Xc90</option>
+                <option>Volvo Ec40</option>
+                <option>Volvo Ex30</option>
+                <option>Volvo Ex40</option>
+                <option>Porsche Cayenne</option>
+                <option>Porsche Macan</option>
+                <option>Skoda Kodiaq</option>
+                <option>Volkswagen Tiguan</option>
+                <option>Jaguar F-pace</option>
+                <option>Jaguar I-pace</option>
+                <option>Land Rover Defender</option>
+                <option>Land Rover Discovery</option>
+                <option>Land Rover Discovery Sport</option>
+                <option>Land Rover Range Rover</option>
+                <option>Land Rover Range Rover Evoque</option>
+                <option>Land Rover Range Rover Sport</option>
+                <option>Land Rover Range Rover Velar</option>
+                <option>Maserati Grecale</option>
+                <option>Mini Cooper</option>
+                <option>Hyundai Kona</option>
+                <option>Lexus Es</option>
+                <option>Tesla Model Y</option>
+              </optgroup>
+              <optgroup label="Electric Vehicles">
+                <option>Tata Nexon Ev</option>
+                <option>Tata Punch Ev</option>
+                <option>Tata Curvv Ev</option>
+                <option>MG Zs Ev</option>
+                <option>MG Windsor Ev</option>
+                <option>Hyundai Ioniq 5</option>
+                <option>Kia EV6</option>
+                <option>Kia EV9</option>
+                <option>Mahindra BE 6</option>
+                <option>Mahindra XEV 9E</option>
+                <option>Mahindra XEV 9S</option>
+                <option>Mahindra XUV400</option>
+                <option>BYD Yuan Plus</option>
+                <option>BYD Sealion 07</option>
+                <option>BYD Seal</option>
+                <option>BYD E6</option>
+                <option>Volvo Ec40</option>
+                <option>Volvo Ex30</option>
+                <option>Audi E-tron</option>
+                <option>Mercedes Eqa</option>
+                <option>Mercedes Eqb</option>
+                <option>Mercedes Eqe</option>
+                <option>Mercedes Eqs</option>
+                <option>BMW Ix</option>
+                <option>BMW Ix1</option>
+                <option>BMW I4</option>
+                <option>BMW I5</option>
+                <option>BMW I7</option>
+                <option>Porsche Taycan</option>
+                <option>Jaguar I-pace</option>
+                <option>MG Cyberster</option>
+                <option>Vinfast VF 6</option>
+                <option>Vinfast VF 7</option>
+              </optgroup>
+              <optgroup label="Luxury Sedans">
+                <option>BMW Series 2</option>
+                <option>BMW Series 3</option>
+                <option>BMW Series 4</option>
+                <option>BMW Series 5</option>
+                <option>BMW Series 6</option>
+                <option>BMW Series 7</option>
+                <option>BMW Series 8</option>
+                <option>BMW Z4</option>
+                <option>Mercedes A-class</option>
+                <option>Mercedes C-class</option>
+                <option>Mercedes Cle</option>
+                <option>Mercedes E-class</option>
+                <option>Mercedes S-class</option>
+                <option>Mercedes Sl</option>
+                <option>Mercedes Amg Gt</option>
+                <option>Audi A4</option>
+                <option>Audi A5</option>
+                <option>Audi A6</option>
+                <option>Audi A8</option>
+                <option>Volvo S90</option>
+                <option>Lexus Es</option>
+                <option>Toyota Camry</option>
+                <option>Skoda Superb</option>
+                <option>Porsche Panamera</option>
+              </optgroup>
+              <optgroup label="MPVs">
+                <option>Kia Carens</option>
+                <option>Kia Carnival</option>
+                <option>Mahindra Marazzo</option>
+                <option>Renault Triber</option>
+                <option>Maruti Ertiga</option>
+                <option>Maruti Suzuki XL6</option>
+                <option>Toyota Innova</option>
+                <option>Toyota Alphard</option>
+                <option>Toyota Rumion</option>
+                <option>Lexus Lm</option>
+                <option>Maxus G90</option>
+                <option>Suzuki Apv</option>
+                <option>Isuzu MU-X</option>
+              </optgroup>
+              <optgroup label="Ultra Luxury & Supercars">
+                <option>Rolls-Royce Cullinan</option>
+                <option>Rolls-Royce Ghost</option>
+                <option>Rolls-Royce Phantom</option>
+                <option>Rolls-Royce Spectre</option>
+                <option>Bentley Bentayga</option>
+                <option>Bentley Flying Spur</option>
+                <option>Bentley Continental</option>
+                <option>Lamborghini Urus</option>
+                <option>Lamborghini Huracan</option>
+                <option>Lamborghini Aventador</option>
+                <option>Lamborghini Revuelto</option>
+                <option>Ferrari Purosangue</option>
+                <option>Ferrari 12cilindri</option>
+                <option>Ferrari 296</option>
+                <option>Ferrari F8</option>
+                <option>Ferrari Portofino</option>
+                <option>Ferrari Roma</option>
+                <option>McLaren 720s</option>
+                <option>McLaren 750s</option>
+                <option>McLaren Artura</option>
+                <option>McLaren Gt</option>
+                <option>Porsche 911</option>
+                <option>Porsche 718</option>
+                <option>Maserati Grecale</option>
+                <option>Maserati Levante</option>
+                <option>Maserati Mc20</option>
+                <option>Maserati Quattroporte</option>
+                <option>Maserati Granturismo</option>
+                <option>Maserati Coupe</option>
+                <option>Aston Martin DBX</option>
+                <option>Aston Martin DB12</option>
+                <option>Aston Martin Vanquish</option>
+                <option>Aston Martin Vantage</option>
+              </optgroup>
+              <option value="Other">Other / Not listed — type below</option>
+            </select>
+            <input type="text" id="f-car-other" name="car_other" placeholder="Type your car model here" style="display:none; margin-top:0.5rem;">
+          </div>
+          <div class="form-group">
+            <label>Variant</label>
+            <input type="text" id="f-variant" name="variant" placeholder="e.g. Creta SX Petrol AT">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Budget</label>
+            <select id="f-budget" name="budget">
+              <option value="">Select range</option>
+              <option>Under ₹8 Lakh</option><option>₹8 – 12 Lakh</option>
+              <option>₹12 – 18 Lakh</option><option>₹18 – 25 Lakh</option>
+              <option>₹25 – 40 Lakh</option><option>Above ₹40 Lakh</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Timeline to Buy</label>
+            <select id="f-timeline" name="timeline">
+              <option value="">Select</option>
+              <option>Within 1 month</option><option>1 – 3 months</option>
+              <option>3 – 6 months</option><option>Just exploring</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Area</label>
+            <select id="f-locality" name="locality" onchange="document.getElementById('f-locality-other').style.display=this.value==='Other'?'block':'none'">
+              <option value="">Gurgaon area</option>
+              <option>DLF Phase 1–5</option>
+              <option>Golf Course Road</option>
+              <option>Sohna Road</option>
+              <option>Sector 14 / 15 / 16</option>
+              <option>Palam Vihar</option>
+              <option>South City / Nirvana</option>
+              <option>Dwarka Expressway</option>
+              <option>New Gurgaon / Sectors 70–95</option>
+              <option value="Other">Other — type below</option>
+            </select>
+            <input type="text" id="f-locality-other" name="locality_other" placeholder="Type your area / sector" style="display:none; margin-top:0.5rem;">
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-label"><span>287 of 340</span> waitlist spots claimed this week</div>
+
+        <button class="submit-btn" id="submitBtn" type="submit">
+          ⚡ &nbsp; Get Deal Drop Alerts
+        </button>
+        <div class="trust-row">
+          <span>No spam</span><span>Free</span><span>No brokerage</span>
+        </div>
+      </form>
+
+      <div class="success-msg" id="successMsg">
+        <div class="s-icon">⚡</div>
+        <h3>You're in!</h3>
+        <p>We'll WhatsApp you before the next deal drops. Watch for a message from us within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="sec-label">The Process</div>
+  <h2 class="sec-title">How it <span class="orange">works</span></h2>
+  <div class="steps">
+    <div class="step fade-in">
+      <div class="step-icon">🎯</div>
+      <div class="step-num">STEP 01</div>
+      <h3>Model-Wise Deal Drop</h3>
+      <p>We launch a time-bound deal for a specific car model — <strong>8 to 10 slots only</strong>. Waitlist members get first alert.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-icon">⚡</div>
+      <div class="step-num">STEP 02</div>
+      <h3>Claim Your Slot</h3>
+      <p>Confirm with a <strong>small refundable token</strong>. Once minimum buyers are in, the deal unlocks for everyone in the pool.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-icon">🎫</div>
+      <div class="step-num">STEP 03</div>
+      <h3>Receive Your Voucher</h3>
+      <p>Every confirmed buyer gets a Turbocharge voucher — <strong>dealer name, negotiated price, deal terms. In writing.</strong></p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-icon">🚗</div>
+      <div class="step-num">STEP 04</div>
+      <h3>Book at the Dealership</h3>
+      <p>Walk in with your voucher. Complete booking directly with the authorised dealer. <strong>Zero middlemen. Zero extra fees.</strong></p>
+    </div>
+  </div>
+  <div class="hiw-callout fade-in">
+    <div class="hiw-pill">
+      <span class="hiw-pill-icon">🔒</span>
+      <div><strong>Token is 100% refundable</strong><p>Deal doesn't unlock? Changed your mind? Your money comes back. No questions asked.</p></div>
+    </div>
+    <div class="hiw-pill">
+      <span class="hiw-pill-icon">📋</span>
+      <div><strong>Everything in writing</strong><p>Your voucher has the exact saving, dealer address and deal validity. Nothing verbal, nothing vague.</p></div>
+    </div>
+    <div class="hiw-pill">
+      <span class="hiw-pill-icon">🏢</span>
+      <div><strong>Authorised dealers only</strong><p>Every deal is with a manufacturer-authorised Gurgaon dealer. Full warranty. Full service network.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEALS -->
+<div class="live-deal-section" id="deals">
+  <div class="live-deal-inner">
+    <div class="sec-label">Upcoming Deal Drops</div>
+    <h2 class="sec-title">Deals <span class="orange">Preview</span></h2>
+    <div class="deals-grid">
+      <div class="deal-card closed-deal fade-in">
+        <div class="deal-top"></div>
+        <div class="deal-tag green">✔ Deal Closed</div>
+        <div class="deal-car">Hyundai Creta SX(O) Petrol</div>
+        <div class="deal-saving">₹48,000</div>
+        <div class="deal-meta"><span>14 buyers</span><span>Sector 18</span><span>Feb 2025</span></div>
+      </div>
+      <div class="deal-card closed-deal fade-in">
+        <div class="deal-top"></div>
+        <div class="deal-tag green">✔ Deal Closed</div>
+        <div class="deal-car">Tata Nexon EV Max</div>
+        <div class="deal-saving">₹62,000</div>
+        <div class="deal-meta"><span>9 buyers</span><span>Udyog Vihar</span><span>Jan 2025</span></div>
+      </div>
+      <div class="deal-card fade-in" style="border-color: var(--orange-border); border-style: dashed;">
+        <div class="deal-top" style="background: var(--orange); opacity:0.4;"></div>
+        <div class="deal-tag orange">🔜 Coming Soon</div>
+        <div class="deal-car">Deal being finalised with dealer</div>
+        <div class="deal-colour">🎨 Gurgaon · Premium Segment</div>
+        <div class="deal-saving" style="color:var(--slate); font-size:1.6rem;">Up to ₹50,000+</div>
+        <div style="background: var(--orange-dim); border: 1px solid var(--orange-border); padding: 1rem; margin: 0.8rem 0; text-align:center;">
+          <div style="font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.1em; color:var(--orange); text-transform:uppercase; margin-bottom:0.4rem;">Be First to Know</div>
+          <div style="font-size:0.82rem; color:var(--slate); line-height:1.5;">Join the waitlist → get WhatsApp alert the moment this drops → claim your slot before it fills</div>
+        </div>
+        <div class="slot-progress" style="margin-top:1rem">
+          <div class="slot-progress-label"><span style="color:var(--orange);">Waitlist filling up</span><span>Limited slots</span></div>
+          <div class="slot-bar"><div class="slot-bar-fill" style="width: 55%; background: var(--orange); opacity:0.6;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="sec-label">From Buyers Like You</div>
+  <h2 class="sec-title">Real <span class="outline">Gurgaon</span> buyers</h2>
+  <div class="testi-grid">
+    <div class="testi-card fade-in">
+      <div class="saving-chip">saved ₹48,000</div>
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Was about to book a Creta at full price. Got the Turbocharge alert two days before — saved ₹48K with zero negotiation stress.</p>
+      <div class="testi-author">
+        <div class="testi-av">RS</div>
+        <div><div class="testi-name">Rahul S.</div><div class="testi-loc">DLF Phase 4</div></div>
+      </div>
+    </div>
+    <div class="testi-card fade-in">
+      <div class="saving-chip">saved ₹62,000</div>
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Bought my Nexon EV through the group. Authorised dealer, on-time delivery. The saving was real — not buried in the EMI structure.</p>
+      <div class="testi-author">
+        <div class="testi-av">PK</div>
+        <div><div class="testi-name">Priya K.</div><div class="testi-loc">Golf Course Road</div></div>
+      </div>
+    </div>
+    <div class="testi-card fade-in">
+      <div class="saving-chip">saved ₹41,000</div>
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Was skeptical. But the WhatsApp had everything — dealer contact, exact discount, booking amount. Completely transparent process.</p>
+      <div class="testi-author">
+        <div class="testi-av">AM</div>
+        <div><div class="testi-name">Amit M.</div><div class="testi-loc">Sohna Road</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta">
+  <h2>First deal<br><span style="color:var(--orange)">dropping soon.</span></h2>
+  <p>Waitlist members get WhatsApp alerts before anyone else. Slots are limited — always.</p>
+  <a href="#join" class="cta-big-btn">🔔 &nbsp; Join the Waitlist</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Turbo<span>charge</span></div>
+  <div class="footer-right">
+    Gurgaon, Haryana &nbsp;·&nbsp; Authorised dealers only<br>
+    Zero brokerage &nbsp;·&nbsp; © 2025 Turbocharge
+  </div>
+</footer>
+
+<script>
+  // ── GLOBAL CONFIG ──
+  var FORMSPREE_URL = 'https://formspree.io/f/xreyqnvz';
+
+  // ── SCROLL FADE ──
+  const faders = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 80 * i);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  faders.forEach(f => io.observe(f));
+
+  // ── COUNTDOWN TIMER ──
+  (function() {
+    const end = new Date();
+    end.setHours(end.getHours() + 48, end.getMinutes() + 0, end.getSeconds() + 0);
+    function tick() {
+      const diff = end - Date.now();
+      if (diff <= 0) { document.getElementById('countdown').textContent = 'CLOSED'; return; }
+      const h = String(Math.floor(diff / 3600000)).padStart(2,'0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+      document.getElementById('countdown').textContent = `${h}:${m}:${s}`;
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
+  async function handleSubmit(event) {
+    if (event) event.preventDefault();
+    const name     = document.getElementById('f-name').value.trim();
+    const phone    = document.getElementById('f-phone').value.trim();
+    const carSelect = document.getElementById('f-car').value;
+    const carOther  = document.getElementById('f-car-other').value.trim();
+    const car       = carSelect === 'Other' ? (carOther || 'Other') : carSelect;
+    const variant   = document.getElementById('f-variant').value.trim();
+    const budget    = document.getElementById('f-budget').value;
+    const timeline  = document.getElementById('f-timeline').value;
+    const localitySelect = document.getElementById('f-locality').value;
+    const localityOther  = document.getElementById('f-locality-other').value.trim();
+    const locality       = localitySelect === 'Other' ? (localityOther || 'Other') : localitySelect;
+
+    if (!name || !phone || !car) {
+      alert('Please fill in your name, WhatsApp number and the car you are interested in.');
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Saving…';
+    btn.classList.add('loading');
+
+    const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+    // Formspree requires FormData not JSON
+    const formData = new FormData();
+    formData.append('name',      name);
+    formData.append('phone',     phone);
+    formData.append('car',       car);
+    formData.append('variant',   variant);
+    formData.append('budget',    budget);
+    formData.append('timeline',  timeline);
+    formData.append('locality',  locality);
+    formData.append('timestamp', timestamp);
+
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById('formInner').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        btn.textContent = '⚡  Get Deal Drop Alerts';
+        btn.classList.remove('loading');
+        const errMsg = data.errors ? data.errors.map(e=>e.message).join(', ') : JSON.stringify(data);
+        alert('Formspree error (status ' + res.status + '): ' + errMsg);
+      }
+    } catch(e) {
+      btn.textContent = '⚡  Get Deal Drop Alerts';
+      btn.classList.remove('loading');
+      alert('Network error: ' + e.message);
+    }
+  }
+
+  // ── PRICE REVEAL MODAL ──
+  function openPriceModal() {
+    document.getElementById('priceModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePriceModal() {
+    document.getElementById('priceModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close on overlay click
+  document.getElementById('priceModal').addEventListener('click', function(e) {
+    if (e.target === this) closePriceModal();
+  });
+
+  async function revealPrice() {
+    const name  = document.getElementById('m-name').value.trim();
+    const phone = document.getElementById('m-phone').value.trim();
+    if (!name || !phone) {
+      alert('Please enter your name and WhatsApp number.');
+      return;
+    }
+
+    // Close modal and reveal price on card
+    closePriceModal();
+    document.getElementById('priceLocked').style.display = 'none';
+    document.getElementById('priceRevealed').style.display = 'block';
+  }
+</script>
+
+<!-- PRICE REVEAL MODAL -->
+<div class="modal-overlay" id="priceModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🔒 Unlock Deal Price</h3>
+      <button class="modal-close" onclick="closePriceModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-car-tag">⚡ Live Deal · 3 Slots Left</div>
+      <p>Enter your details to see the Ex-Showroom price and Turbocharge deal price for the <strong style="color:var(--white)">Skoda Kushaq Signature+ Petrol AT · Carbon Steel.</strong></p>
+      <div class="modal-form-group">
+        <label>Your Name</label>
+        <input type="text" id="m-name" placeholder="Rahul Sharma" />
+      </div>
+      <div class="modal-form-group">
+        <label>WhatsApp Number</label>
+        <input type="tel" id="m-phone" placeholder="+91 98765 43210" />
+      </div>
+      <button class="modal-submit" onclick="revealPrice()">⚡ Show Me the Price</button>
+      <div class="modal-note">✓ No spam &nbsp;·&nbsp; ✓ One-time &nbsp;·&nbsp; ✓ Free</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
